@@ -23,10 +23,8 @@ python3 -m http.server 4173
 
 All content lives in [`js/data.js`](js/data.js). Every mode renders from that one object, so a change there updates all three views.
 
-Two optional fields are empty by default:
-
-- `github` — set to your profile URL and a GitHub link appears in every mode.
-- `resumeUrl` — drop a PDF at `assets/resume.pdf`, set this to `"assets/resume.pdf"`, and a download link appears. The PDF is not committed by default because it contains a phone number.
+- `resumeUrl` — points at `assets/Bhanusai_Katakam_Resume.pdf`, which every mode offers as a download. Replace that file to update the résumé; set the field to `""` to hide the links.
+- `github` — empty by default; set it to your profile URL and a GitHub link appears in every mode.
 
 ## Structure
 

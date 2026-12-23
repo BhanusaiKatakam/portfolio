@@ -110,6 +110,9 @@
               return '<li><button type="button" data-ep="' + i + '"><span class="v-m v-m--' + e.method.toLowerCase() + '">' + e.method +
                 '</span><span class="v-p">' + esc(e.path) + '</span><span class="v-d">' + esc(e.desc) + "</span></button></li>";
             }).join("") +
+            (d.resumeUrl
+              ? '<li class="v-dl"><a href="' + esc(d.resumeUrl) + '" download="' + esc(d.resumeFile || "") + '"><span class="v-m">↓</span><span class="v-p">resume.pdf</span><span class="v-d">Download the PDF</span></a></li>'
+              : "") +
           "</ul>" +
           '<p class="v-side__tip">Tip: press <kbd>/</kbd> to focus the terminal, then type <kbd>help</kbd>.</p>' +
         "</nav>" +
@@ -153,6 +156,15 @@
       out.scrollTop = out.scrollHeight;
     }
 
+    function downloadResume() {
+      var a = document.createElement("a");
+      a.href = d.resumeUrl;
+      a.download = d.resumeFile || "";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
     function findEndpoint(arg) {
       if (!arg) return -1;
       var a = arg.toLowerCase().replace(/^\/?(v1\/)?/, "").replace(/\.json$/, "");
@@ -169,6 +181,7 @@
       ["whoami", "the short version"],
       ["stack", "languages and infrastructure"],
       ["contact", "how to reach me"],
+      ["resume", "download my résumé (PDF)"],
       ["open linkedin|email", "open a link"],
       ["mode default|creative", "switch viewing mode"],
       ["clear", "clear the terminal"],
@@ -204,6 +217,11 @@
           break;
         case "contact":
           print("email     " + esc(d.email) + "\nlinkedin  " + esc(d.linkedin));
+          break;
+        case "resume": case "cv": case "wget":
+          if (!d.resumeUrl) { print("no résumé published", "is-err"); break; }
+          downloadResume();
+          print('<span class="v-ok">200 OK</span> downloading ' + esc(d.resumeFile || "resume.pdf") + "…");
           break;
         case "open":
           if (arg === "linkedin") { window.open(d.linkedin, "_blank", "noopener"); print("opening linkedin…"); }
@@ -262,7 +280,8 @@
       if (!window.getSelection().toString() && e.target.tagName !== "A") input.focus();
     });
 
-    print("Welcome. This portfolio is also an API — pick an endpoint, or type <span class=\"v-cmd\">help</span>.", "is-dim");
+    print("Welcome. This portfolio is also an API — pick an endpoint, or type <span class=\"v-cmd\">help</span>." +
+      (d.resumeUrl ? " Want the PDF? Type <span class=\"v-cmd\">resume</span>." : ""), "is-dim");
     show(0);
 
     return function () { document.removeEventListener("keydown", onKey); };

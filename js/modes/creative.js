@@ -31,7 +31,10 @@
           '<h1><span class="c-line">' + esc(first) + '</span><span class="c-line c-line--alt">' + esc(last) + "</span></h1>" +
           '<p class="c-build">I build <span class="c-word" id="c-word">' + WORDS[0] + "</span></p>" +
           '<p class="c-lede">' + esc(d.tagline) + "</p>" +
-          '<a class="c-scroll" href="#c-numbers">Scroll <span aria-hidden="true">↓</span></a>' +
+          '<div class="c-hero__actions">' +
+            (d.resumeUrl ? '<a class="c-pill" href="' + esc(d.resumeUrl) + '" download="' + esc(d.resumeFile || "") + '">Download résumé ↓</a>' : "") +
+            '<a class="c-scroll" href="#c-numbers">Scroll <span aria-hidden="true">↓</span></a>' +
+          "</div>" +
         "</section>" +
 
         '<div class="c-marquee" aria-hidden="true"><div class="c-marquee__track">' + marquee + marquee + "</div></div>" +
@@ -91,7 +94,7 @@
             '<a href="mailto:' + esc(d.email) + '">' + esc(d.email) + "</a>" +
             '<a href="' + esc(d.linkedin) + '" target="_blank" rel="noopener">LinkedIn ↗</a>' +
             (d.github ? '<a href="' + esc(d.github) + '" target="_blank" rel="noopener">GitHub ↗</a>' : "") +
-            (d.resumeUrl ? '<a href="' + esc(d.resumeUrl) + '" download>Résumé ↓</a>' : "") +
+            (d.resumeUrl ? '<a href="' + esc(d.resumeUrl) + '" download="' + esc(d.resumeFile || "") + '">Résumé ↓</a>' : "") +
           "</div>" +
           '<p class="c-cta__foot">Too much? <button type="button" data-goto-mode="default">Back to the overview</button> or <button type="button" data-goto-mode="developer">read it as JSON</button>.</p>' +
         "</section>" +

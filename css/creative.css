@@ -63,7 +63,14 @@ html[data-mode="creative"] body {
 }
 .c-word.is-out { opacity: 0; transform: translateY(.3em); }
 .c-lede { margin-top: 18px; max-width: 52ch; font-size: clamp(16px, 1.5vw, 19px); line-height: 1.55; color: var(--c-dim); font-family: Inter, system-ui, sans-serif; }
-.c-scroll { margin-top: 44px; align-self: flex-start; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; color: var(--c-ink); }
+.c-hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 40px; }
+.c-pill {
+  padding: 15px 26px; border-radius: 999px; background: var(--c-lime); color: #12100b;
+  font-size: 16px; font-weight: 700; letter-spacing: -.01em; text-decoration: none;
+  transition: transform .2s, background-color .2s;
+}
+.c-pill:hover { transform: translateY(-2px) rotate(-1deg); background: var(--c-ink); }
+.c-scroll { font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; color: var(--c-ink); }
 .c-scroll span { display: inline-block; animation: c-bob 1.6s ease-in-out infinite; }
 @keyframes c-bob { 50% { transform: translateY(6px); } }
 

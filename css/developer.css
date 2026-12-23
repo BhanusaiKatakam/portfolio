@@ -48,7 +48,13 @@ html[data-mode="developer"] body {
   padding: 8px; border: 0; border-radius: 8px; background: transparent; text-align: left;
   border-left: 2px solid transparent;
 }
-.v-side button:hover { background: #161c27; }
+.v-side button:hover, .v-dl a:hover { background: #161c27; }
+.v-dl { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--v-line); }
+.v-dl a {
+  display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 0 8px;
+  padding: 8px; border-radius: 8px; border: 1px solid var(--v-line); text-decoration: none;
+}
+.v-dl .v-m { color: var(--v-orange); font-size: 14px; }
 .v-side button.is-active { background: #18202d; border-left-color: var(--v-green); }
 .v-m { font-size: 11px; font-weight: 700; letter-spacing: .03em; align-self: center; }
 .v-m--get { color: var(--v-green); }
@@ -120,6 +126,8 @@ html[data-mode="developer"] body {
   .v-side ul { display: flex; gap: 6px; width: max-content; }
   .v-side button { display: flex; gap: 6px; width: auto; padding: 7px 10px; border: 1px solid var(--v-line); border-radius: 999px; }
   .v-side button.is-active { border-color: var(--v-green); }
+  .v-dl { order: -1; margin: 0; padding: 0; border: 0; }
+  .v-dl a { display: flex; gap: 6px; padding: 7px 10px; border-radius: 999px; border-color: var(--v-orange); }
   .v-code .ln { padding-left: 44px; }
   .v-code .ln::before { width: 30px; }
   .v-code.is-text { font-size: 10px; }

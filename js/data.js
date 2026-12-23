@@ -13,7 +13,11 @@ window.PORTFOLIO = {
   email: "bhanusaikatakam@gmail.com",
   linkedin: "https://linkedin.com/in/bhanusai-katakam",
   github: "", // e.g. "https://github.com/your-handle" — link appears once set
-  resumeUrl: "", // e.g. "assets/resume.pdf" — download button appears once set
+  resumeUrl: "assets/Bhanusai_Katakam_Resume.pdf", // set to "" to hide the download links
+  resumeFile: "Bhanusai_Katakam_Resume.pdf",
+
+  // *asterisks* mark the emphasised words in the Overview headline
+  headline: "I build the backend other teams build their apps on — and the *AI agents* that work inside it.",
 
   tagline:
     "I build the backend for a multi-tenant low-code and AI agent platform — Go, PostgreSQL, NATS JetStream, Kubernetes — and lead the team that ships it.",
@@ -81,6 +85,7 @@ window.PORTFOLIO = {
       { title: "Senior Software Development Engineer", period: "Jun 2024 – Jan 2026" },
       { title: "Software Development Engineer", period: "Jan 2023 – May 2024" },
     ],
+    leadershipAreas: ["Team", "Architecture", "Standards", "Mentoring"],
     leadership: [
       "Lead 9 people — 4 platform engineers and 5 implementation engineers — across backend architecture, sprint delivery and client rollout.",
       "Own architecture for the Go and PostgreSQL backend: service boundaries, API contracts, data models and event flows.",
@@ -96,6 +101,7 @@ window.PORTFOLIO = {
       subtitle: "Low-code application & AI agent platform",
       blurb:
         "A metadata-driven, multi-tenant runtime: one backend renders records, charts, calendars, Kanban and tabbed views from stored configuration.",
+      metric: { value: "8.3 s → 6 ms", label: "pipeline run-list query" },
       stack: ["Go", "PostgreSQL", "MySQL", "NATS JetStream", "Python", "Docker", "Kubernetes", "Azure"],
       highlights: [
         "Architected the platform backend in Go and PostgreSQL, containerized with Docker and deployed on Kubernetes on Azure.",
@@ -114,6 +120,7 @@ window.PORTFOLIO = {
       subtitle: "Production agent runtime on the Claude API",
       blurb:
         "The AI layer of the platform: MCP tools, autonomous agents with spend caps, RBAC-scoped retrieval and human-in-the-loop workflows.",
+      metric: { value: "$1.29 → $0.13", label: "cost per agent run" },
       stack: ["Claude API", "MCP", "Multi-Agent Orchestration", "RAG", "Tool Calling", "Go"],
       highlights: [
         "Built the MCP tool layer so Claude-based agents reach platform data and actions through one standard interface instead of per-integration code.",
@@ -130,6 +137,7 @@ window.PORTFOLIO = {
       subtitle: "Runtime rendering engine",
       blurb:
         "The services that deliver application configuration to clients at runtime, so generated applications update without a client release.",
+      metric: { value: "No client release", label: "needed to update a generated app" },
       stack: ["Go", "PostgreSQL", "Firebase Cloud Messaging", "REST APIs", "React", "Redux"],
       highlights: [
         "Built the services that deliver application configuration to clients at runtime, so generated applications update without a client release.",
